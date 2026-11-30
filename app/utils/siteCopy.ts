@@ -318,7 +318,7 @@ export const projects: Project[] = [
       { label: "Play online", href: "https://civicforges.com/play" },
       { label: "civicforges.com", href: "https://civicforges.com" },
     ],
-    proof: "Playable in the browser with persistent saves, responsive controls, and 36 automated tests.",
+    proof: "Playable in the browser with responsive controls.",
     learned:
       "A management game becomes more legible when every system answers one question: what changed because I chose this?",
     proves: "Shipping a simulation-heavy browser game from mechanics through deployment.",
