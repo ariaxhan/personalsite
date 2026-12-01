@@ -71,10 +71,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .row-points li{font-size:17px;line-height:1.4;margin-bottom:9px}
 .row-points li:last-child{margin-bottom:0}
 .row-points li::marker{color:var(--ink)}
-.education{margin-top:48px;padding-top:26px;border-top:2px solid var(--ink)}
+.education{margin-top:24px}
 .edu-label{font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.05em;margin:0 0 14px}
 .edu-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.edu-list li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;font-size:15px;line-height:1.45}
+.edu-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 20px;font-size:17px;line-height:1.45}
 .stats-section{background:var(--sage)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin:0}
 .stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;background:#f6f1ed;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:19px 17px;min-height:130px}
