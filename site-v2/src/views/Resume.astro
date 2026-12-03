@@ -9,77 +9,11 @@ const r = t.resumePage;
 ---
 <Base locale={locale} title={t.meta.resumeTitle} description={t.meta.resumeDescription}>
   <PageTop eyebrow={r.eyebrow} heading={r.heading} intro={r.intro} />
-  <section aria-labelledby="resume-heading" class="section resume" id="resume">
-    <div class="resume-actions"><a class="pill" href="/Aria-Han-Resume.pdf" download>{r.download}</a></div>
-    <header class="resume-head">
-      <h2 id="resume-heading">Aria Han</h2>
-      <p class="resume-tagline">AI Product Strategy <span aria-hidden="true">|</span> Agentic Platforms <span aria-hidden="true">|</span> Cross-Functional Delivery</p>
-      <p class="resume-contact"><a href="mailto:ariaxhan@gmail.com">ariaxhan@gmail.com</a> <span aria-hidden="true">|</span> <a href="https://ariaxhan.com">ariaxhan.com</a> <span aria-hidden="true">|</span> <a href="https://www.linkedin.com/in/ariahan/">linkedin.com/in/ariahan</a> <span aria-hidden="true">|</span> <a href="https://github.com/ariaxhan">github.com/ariaxhan</a> <span aria-hidden="true">|</span> <span>Available Jan 2, 2027</span></p>
-    </header>
-    <div class="resume-block">
-      <h3>Summary</h3>
-      <p>AI product leader and architect with experience owning product discovery, strategy, technical architecture, and production delivery across AI platforms; led cross-functional research, design, and engineering teams. Hands-on builder of AI products, from prototype to production.</p>
-    </div>
-    <div class="resume-block">
-      <h3>Professional experience</h3>
-      <ol class="rows">
-        <li><span class="row-meta">Aug 2026 · Present</span><strong>Chief Technology Officer<br />Thinking Brain School</strong><div class="row-body"><ul class="row-points">
-          <li>Own AI product strategy, roadmap, and delivery across educational products and internal operations.</li>
-          <li>Designed and deployed a Model Context Protocol (MCP) integration for lessons and interactive practice through ChatGPT and Claude, with context, memory, and multi-agent orchestration.</li>
-          <li>Architected and shipped the conversational voice tutor: a voice agent that grounds every reply in the lesson page, sending the visible text and a screenshot with each message, with one chat per lesson and search across past lessons.</li>
-        </ul></div></li>
-        <li><span class="row-meta">Jan 2026 · Oct 2026</span><strong>Independent AI Product<br />&amp; Implementation Consultant</strong><div class="row-body"><p class="row-note">Separate client engagements and advisory work, including concurrent projects.</p><ul class="row-points">
-          <li><strong>Matra · AI Architect and Engineer:</strong> Led end-to-end AI product architecture and MVP delivery across conversational AI, streaming voice/chat, knowledge retrieval, persistent memory, and deterministic safety controls.</li>
-          <li><strong>Blink Build Studios · AI Implementation Specialist:</strong> Translated requirements across financial services, healthcare, and education into production AI architectures, workflows, and integrations; delivered agentic automations and Dify applications with evaluation and observability.</li>
-          <li><strong>FunJoin · Lead AI Architect:</strong> Took over as sole engineer for a company with 3 established engineers; built a retrieval system over a Kubernetes and Postgres platform with hundreds of API endpoints, plus skills and hooks for agents to run deployments and rollbacks.</li>
-          <li><strong>Independent advisory and research:</strong> Trained nontechnical founders in AI adoption and Claude Code; reviewed AI-generated applications and researched agent memory and orchestration.</li>
-        </ul></div></li>
-        <li><span class="row-meta">Nov 2024 · Jan 2026</span><strong>Founder &amp; CEO<br />PersistOS, DivertissementAI &amp; Brink Labs</strong><div class="row-body"><ul class="row-points">
-          <li>Owned product strategy and development across three AI ventures, defining vision, discovery, requirements, architecture, priorities, and delivery.</li>
-          <li>Managed teams of up to nine across UX research, design, and engineering; coordinated two cofounders, and supported the transition of five UX research interns into continuing roles.</li>
-          <li>Iterated on UI/UX changes with design interns, informed by usability interviews run by UX researchers and by user feedback; collaborated closely with designers on product decisions.</li>
-          <li>Launched HeyContext, HeyContent, and Brink Mind across agent orchestration, memory, content personalization, and voice AI; HeyContext reached hundreds of users in its first month without paid ads.</li>
-        </ul></div></li>
-      </ol>
-    </div>
-    <div class="resume-block">
-      <h3>Selected AI systems</h3>
-      <ul class="resume-list">
-        <li><strong>KERNEL:</strong> Persistent memory, multi-agent orchestration, validation gates, and evaluation-driven experimentation.</li>
-        <li><strong>Model Familiarity Engine:</strong> Replay-based LLM evaluation, benchmarking, and observability.</li>
-        <li><strong>llm-bench:</strong> Practical workflow benchmarks across local and hosted models, each graded by a programmatic verifier.</li>
-      </ul>
-    </div>
-    <div class="resume-block">
-      <h3>Skills</h3>
-      <p><strong>Product:</strong> Roadmapping | Product Discovery | User Research | Usability Testing | Stakeholder Management | Cross-Functional Leadership | Program Delivery</p>
-      <p><strong>AI &amp; Technical:</strong> RAG | MCP | Python | TypeScript | Dify | AWS | GCP | Cloudflare | Git</p>
-      <p><strong>Languages:</strong> English | Korean</p>
-    </div>
-    <div class="resume-block">
-      <h3>Books, writing and recognition</h3>
-      <p>Published books: <em>Notes on Surviving Eternity</em>; <em>The Correction</em> | Essays on AI systems and development: medium.com/@ariaxhan | Five hackathon wins</p>
-    </div>
-    <div class="education">
-      <p class="edu-label">Education</p>
-      <ul class="edu-list">
-        <li><span><strong>University of San Francisco</strong>, Computer Science</span><span class="row-meta">2022–2024</span></li>
-        <li><span><strong>Colgate University</strong>, English</span><span class="row-meta">2020–2022</span></li>
-      </ul>
-    </div>
+  <section aria-label=Resume PDF class=section resume id=resume>
+    <iframe src=/Aria-Han-Resume.pdf title=Aria Han resume class=resume-pdf></iframe>
   </section>
 </Base>
 <style>
   .resume { background: var(--cream); color: var(--ink); }
-  .resume-actions { margin-bottom: 36px; }
-  .resume-head h2 { font-size: clamp(40px, 6vw, 72px); line-height: .95; letter-spacing: -.04em; text-transform: uppercase; margin: 0 0 12px; }
-  .resume-tagline { font-size: clamp(16px, 1.6vw, 20px); font-weight: 700; margin: 0 0 10px; }
-  .resume-contact { font-size: 15px; line-height: 1.7; margin: 0; }
-  .resume-contact a { text-decoration: underline; text-underline-offset: 3px; }
-  .resume-block { margin-top: 44px; }
-  .resume-block h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid currentColor; }
-  .resume-block > p { max-width: 72ch; line-height: 1.6; margin: 0 0 10px; }
-  .resume-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .resume-list li { line-height: 1.55; max-width: 72ch; }
-  .resume .education { margin-top: 44px; }
+  .resume-pdf { display: block; width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 8.5 / 11; border: 0; background: #fff; }
 </style>
