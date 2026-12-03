@@ -1,0 +1,230 @@
+{
+  "context": {
+    "budget": {
+      "max_tokens": 70000,
+      "target_tokens": 50000
+    },
+    "forbidden": [],
+    "optional": [
+      {
+        "path": "site-v2/src/content/en.ts",
+        "reason": "Site copy, only if the resume nav work collides"
+      },
+      {
+        "path": "site-v2/src/layouts/Base.astro",
+        "reason": "Nav layout, only if the hero fix touches the nav"
+      }
+    ],
+    "policy": {
+      "mode": "advisory"
+    },
+    "required": [
+      {
+        "path": "site-v2/src/styles/global.css",
+        "reason": "The hero CSS. This is the file to fix."
+      },
+      {
+        "path": "_meta/reports/hero-retrospective-2026-12-02.json",
+        "reason": "Full retrospective: 5 asks, 6 mistakes, 5 root-cause layers, the mechanism. Read it first."
+      },
+      {
+        "path": "site-v2/scripts/hero-verify.mjs",
+        "reason": "The Playwright gate. Run it before and after the fix; ship only when it passes."
+      },
+      {
+        "path": "site-v2/src/pages/index.astro",
+        "reason": "Homepage markup: the hero section and the work section that follows it."
+      },
+      {
+        "path": "site-v2/src/views/Home.astro",
+        "reason": "Homepage view: hero content and structure, if the fix needs markup changes."
+      }
+    ]
+  },
+  "contract": {
+    "alternatives_rejected": [
+      {
+        "alternative": "Change the hero to a fixed pixel height",
+        "reason": "A fixed height breaks on different viewport sizes. The hero must track the viewport."
+      },
+      {
+        "alternative": "Add scroll snap back to make sections land cleanly",
+        "reason": "Aria explicitly hates scroll snap and ordered it removed. Never re-add it."
+      },
+      {
+        "alternative": "Make the nav fixed or absolute so the hero can be a plain 100svh",
+        "reason": "That changes the nav behavior site-wide (it would overlay other sections while scrolling). Aria did not ask for a sticky nav. Fix the hero, not the nav."
+      },
+      {
+        "alternative": "Hide the pink section or delay it",
+        "reason": "The pink section must appear on scroll. The requirement is that it is not visible on load, not that it is removed."
+      },
+      {
+        "alternative": "Verify only on desktop",
+        "reason": "Desktop passing is what shipped the broken mobile hero twice. The gate must pass at 390x844."
+      }
+    ],
+    "assumptions": [
+      "The live site is at commit 60c6c4e. The hero CSS is global.css. The nav is 78px desktop and 72px mobile, in normal flow.",
+      "The mobile browser toolbar behavior (Safari floating tab bar) may make the visible viewport differ from 100svh. The fix must be measured on a real phone viewport, not assumed from the unit.",
+      "Playwright is a devDependency of site-v2 and can run on the Studio."
+    ],
+    "decisions_accepted": [
+      {
+        "decision": "The hero fix is one simple thing: on load, the hero fills exactly the viewport (desktop and mobile), nothing else visible, no pink strip, nothing cut off; on scroll the pink appears; scrolling is normal with no snap.",
+        "rationale": "Aria's words, asks 3 and 4. This is the success condition."
+      },
+      {
+        "decision": "The Studio agent owns the fix. Muse does not touch the hero again until Aria says so.",
+        "rationale": "Aria ordered the handoff to a Studio agent after 5 asks and 7 fix rounds."
+      },
+      {
+        "decision": "The hero-verify.mjs gate is the verification. No fix ships without it passing at 390x844 and 1440x900.",
+        "rationale": "Retrospective mechanism. Prevents the recurrence of shipping a desktop-only verification."
+      }
+    ],
+    "invariants": [
+      "No em dashes anywhere in code, copy, or comments.",
+      "No scroll snap anywhere in the site (html, .section, .hero, or any component).",
+      "The hero content (headline, intro, buttons, footer lines) is never cut off at any viewport.",
+      "The pink work section is never visible on load; it appears only after scrolling.",
+      "The fix changes only the hero and its layout. It does not change the nav behavior, the site copy, or any other section."
+    ]
+  },
+  "execution": {
+    "checkpoints": [
+      "hero-verify.mjs fails on the current live site (proves the gate catches the bug)",
+      "hero-verify.mjs passes after the fix at both viewports",
+      "deployed to production, cache purged, hero-verify.mjs passes against the live URL"
+    ],
+    "entry_phase": "diagnose",
+    "entrypoint": "Read _meta/reports/hero-retrospective-2026-12-02.json, then run node scripts/hero-verify.mjs https://ariaxhan.com and confirm it FAILS on the current live site before changing anything.",
+    "stop_conditions": [
+      "hero-verify.mjs passes at 390x844 and 1440x900 against the live production URL after deploy.",
+      "Aria confirms on her phone that the hero fills the viewport with no pink strip and no empty gap. (She is the final check; the gate is the proof before asking her.)"
+    ]
+  },
+  "identity": {
+    "created": "2026-12-02T18:07:00-08:00",
+    "name": "hero-fill-viewport",
+    "session": "c9a881cd-2504-4f11-8d8a-6d475535e358",
+    "tier": 2
+  },
+  "objective": {
+    "goal": "Fix the personalsite hero so it fills exactly one viewport on load on her phone and on desktop, with nothing else visible, no pink strip, nothing cut off, and the pink strip appearing only on scroll, with normal scrolling and no snap. One simple thing.",
+    "non_goals": [
+      "Do not redesign the hero, change its copy, or change the nav.",
+      "Do not add scroll snap, a sticky nav, or any new behavior.",
+      "Do not touch the resume page (separate work, commit 3a1919b) or any other page.",
+      "Do not touch Matra, TBS, or any other repo."
+    ],
+    "success_conditions": [
+      "On load at 390x844 (mobile): the hero fills exactly the viewport, zero pink visible, no hero content cut off, no huge empty dark gap below the content.",
+      "On load at 1440x900 (desktop): the hero fills exactly the viewport, zero pink visible, no hero content cut off.",
+      "After a small scroll (20 percent of viewport): the pink work section is visible, and the scroll does not snap to a section boundary.",
+      "node scripts/hero-verify.mjs https://ariaxhan.com exits 0 (it checks all of the above at both viewports).",
+      "The fix is deployed to production (ariaxhan.com), the Cloudflare cache is purged, and the gate passes against the live URL.",
+      "Aria confirms on her phone."
+    ]
+  },
+  "open_threads": [
+    "The mobile browser toolbar (Safari floating tab bar) may make the visible viewport differ from 100svh. The fix must be measured, not assumed. If 100svh does not match her phone, use a unit or approach that does, and prove it with the gate.",
+    "The empty gap (retrospective layer 2): the mobile hero content does not fill the hero. The fix must address the distribution (e.g. center the content), not only the height."
+  ],
+  "outputs": {
+    "completion": "kernel-manifest deactivate + agentdb write-end",
+    "required": [
+      "Fixed global.css (hero fills exactly one viewport, desktop and mobile, no snap, content fills the hero)",
+      "hero-verify.mjs passing at 390x844 and 1440x900 against the live production URL",
+      "Deployed to production with the Cloudflare cache purged",
+      "A commit on personalsite origin/main with the fix"
+    ]
+  },
+  "provenance": {
+    "artifacts": [
+      {
+        "path": "site-v2/src/styles/global.css",
+        "purpose": "The hero CSS to fix. Current state is round 8 (commit 60c6c4e).",
+        "sha256": "abf71e93a44e727541118fa814f88b915def7dbe6c082e09034c6c24623a01ae"
+      },
+      {
+        "path": "_meta/reports/hero-retrospective-2026-12-02.json",
+        "purpose": "Full retrospective: 5 asks, timeline, 6 mistakes, 5 root-cause layers, mechanisms. Read it first.",
+        "sha256": "4556b8988dcd9131286c3ee10c023c896a127140569d63ece1aa24a224dd917a"
+      },
+      {
+        "path": "site-v2/scripts/hero-verify.mjs",
+        "purpose": "The Playwright gate. Run it before the fix (must FAIL) and after (must PASS).",
+        "sha256": "0c40d38ef437cc97379f2e15731df8d4fdcb9a8ea72411468da8696be236267f"
+      }
+    ],
+    "branch": "main",
+    "commit": "60c6c4e8d516a60716d7375d312a1f7163a94d6e",
+    "dirty": true,
+    "retrospective_refs": [
+      "_meta/reports/hero-retrospective-2026-12-02.json"
+    ]
+  },
+  "resume": {
+    "prompt": "Fix the personalsite hero so it fills exactly one viewport on load (mobile and desktop). Read the retrospective first, run hero-verify.mjs to confirm it fails, fix global.css, deploy, and run the gate until it passes against the live URL."
+  },
+  "schema": "kernel.handoff/v1",
+  "warnings": [
+    "Do not re-add scroll snap. Aria hates it and ordered it removed.",
+    "Do not treat the Nov 26 V1 mobile hero rule as untouchable. It was the bug.",
+    "Do not declare the fix done from a desktop pass. The gate must pass at 390x844.",
+    "Do not ship with mobile unverified. If the gate cannot run, do not ship.",
+    "The mobile hero has two defects, not one: the pink peeking AND the huge empty dark gap below the content. Fix both.",
+    "The repo working tree has unrelated dirty files (_meta/agentdb/agent.db.json, _meta/.compact-keyterms, _meta/.compact-marker, site-v2/bal-verify.mjs). Do not commit them. Commit only the hero fix and the gate.",
+    "The resume page (commit 3a1919b) is separate work. Do not touch it."
+  ],
+  "workflow": {
+    "invalidation_rules": [
+      {
+        "when": {
+          "event": "artifact_hash_mismatch",
+          "path_glob": "site-v2/src/styles/global.css"
+        },
+        "invalidates": [
+          "fix",
+          "verify"
+        ]
+      },
+      {
+        "when": {
+          "event": "commit_advanced"
+        },
+        "invalidates": [
+          "verify"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "evidence": "The retrospective is written and committed. The current live site is commit 60c6c4e (round 8). Desktop passes; mobile is broken (screenshot Dec 2 18:02 PT).",
+        "name": "retrospective",
+        "status": "inherited"
+      },
+      {
+        "evidence": "hero-verify.mjs exists at site-v2/scripts/hero-verify.mjs. It has not yet been run against the live site.",
+        "name": "diagnose",
+        "status": "required"
+      },
+      {
+        "evidence": "None yet. global.css is at round 8 state.",
+        "name": "fix",
+        "status": "required"
+      },
+      {
+        "evidence": "None yet. The gate must pass at 390x844 and 1440x900 against the live URL after deploy.",
+        "name": "verify",
+        "status": "required"
+      },
+      {
+        "evidence": "None yet.",
+        "name": "deploy",
+        "status": "required"
+      }
+    ]
+  }
+}
