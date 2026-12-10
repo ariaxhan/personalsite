@@ -1,0 +1,23 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-10",
+  "tier": 2,
+  "title": "ariaxhan.com indexing/SEO/AEO audit 2026-12-10 (ariaxhan/nexus-office#1591)",
+  "authority": "",
+  "attempted": [
+    "ariaxhan.com indexing/SEO/AEO audit 2026-12-10 (ariaxhan/nexus-office#1591)"
+  ],
+  "changed": [
+    "_meta/reports/2026-12-10-indexing-seo-aeo-audit.md"
+  ],
+  "verified": [
+    "commit e2032f2 pushed to git@github.com:ariaxhan/personalsite.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/personalsite/commit/e2032f2139905985a890d098202362c4a9422026"
+  ],
+  "artifacts": []
+}
