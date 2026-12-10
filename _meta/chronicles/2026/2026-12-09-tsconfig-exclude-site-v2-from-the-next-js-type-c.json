@@ -1,0 +1,23 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-09",
+  "tier": 2,
+  "title": "tsconfig: exclude site-v2 from the Next.js type check (separate Astro project; its ld.ts types broke the rollback Worker deploy build)",
+  "authority": "",
+  "attempted": [
+    "tsconfig: exclude site-v2 from the Next.js type check (separate Astro project; its ld.ts types broke the rollback Worker deploy build)"
+  ],
+  "changed": [
+    "tsconfig.json"
+  ],
+  "verified": [
+    "commit d5f4f78 pushed to git@github.com:ariaxhan/personalsite.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/personalsite/commit/d5f4f78b5b3538e26219699b1a904b56938de714"
+  ],
+  "artifacts": []
+}
