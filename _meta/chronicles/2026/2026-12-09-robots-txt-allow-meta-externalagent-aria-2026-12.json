@@ -1,0 +1,24 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-09",
+  "tier": 2,
+  "title": "robots.txt: allow Meta-ExternalAgent (Aria 2026-12-09: Meta/Muse gets access); deploy workflow: drop cms-preview.ariaxhan.com probes (hostname detached), verify active version via Cloudflare API",
+  "authority": "",
+  "attempted": [
+    "robots.txt: allow Meta-ExternalAgent (Aria 2026-12-09: Meta/Muse gets access); deploy workflow: drop cms-preview.ariaxhan.com probes (hostname detached), verify active version via Cloudflare API"
+  ],
+  "changed": [
+    ".github/workflows/deploy.yml",
+    "site-v2/public/robots.txt"
+  ],
+  "verified": [
+    "commit 13f39cd pushed to git@github.com:ariaxhan/personalsite.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/personalsite/commit/13f39cdbe9eff346932bccc3268023eb40f958e3"
+  ],
+  "artifacts": []
+}
