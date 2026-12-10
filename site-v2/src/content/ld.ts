@@ -66,5 +66,6 @@ export const pages = [
   { path: '/writing/', name: 'Writing', purpose: 'Essay highlights, the novel, poetry, Medium.' },
   { path: '/about/', name: 'About', purpose: 'Background, bookshelf, current obsessions, curiosity map.' },
   { path: '/work-with-me/', name: 'Work with me', purpose: 'Full-time roles and client engagements, fit, booking, project review.' },
+  { path: '/resume/', name: 'Resume', purpose: 'AI product strategy, agentic platforms, and cross-functional delivery, with the PDF.' },
   ...caseSlugs.map((slug) => ({ path: `/projects/${slug}/`, name: enCases[slug].name, purpose: enCases[slug].intro })),
 ];
