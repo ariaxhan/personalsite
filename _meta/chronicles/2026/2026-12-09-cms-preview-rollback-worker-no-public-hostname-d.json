@@ -1,0 +1,25 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-09",
+  "tier": 2,
+  "title": "cms-preview rollback Worker: no public hostname. Detached cms-preview.ariaxhan.com custom domain and workers.dev at the edge (stale \"AI consultant in Los Angeles\" copy was public ahead of AI Discovery, Jan 15 2027); config no longer re-publishes it",
+  "authority": "",
+  "attempted": [
+    "cms-preview rollback Worker: no public hostname. Detached cms-preview.ariaxhan.com custom domain and workers.dev at the edge (stale \"AI consultant in Los Angeles\" copy was public ahead of AI Discovery, Jan 15 2027); config no longer re-publishes it"
+  ],
+  "changed": [
+    ".claude/skills/ariaxhan-site/SKILL.md",
+    "site-v2/README.md",
+    "wrangler.jsonc"
+  ],
+  "verified": [
+    "commit 3478984 pushed to git@github.com:ariaxhan/personalsite.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/personalsite/commit/34789845b54dee2bf538a879eb6040705c454c1e"
+  ],
+  "artifacts": []
+}
