@@ -1,13 +1,8 @@
 name: deploy
 
-# Builds the retired OpenNext Worker, kept at cms-preview.ariaxhan.com as the rollback target.
+# Builds the retired OpenNext Worker personalsite-cms-preview, kept as the rollback target
+# with no public hostname (re-add a custom domain to roll back).
 # ariaxhan.com is served by the Cloudflare Pages project ariaxhan-site-v2 (see site-v2/).
-# Canary first: the new version is uploaded at 0% traffic and probed through a
-# version override. It is promoted only if it serves real pages; otherwise live
-# traffic never leaves the current version. A main build whose source content
-# disagrees with the published D1 revision 503s every route, so this gate is
-# what keeps a copy edit from taking the site down.
-
 on:
   workflow_dispatch:
 
@@ -39,43 +34,20 @@ jobs:
       - name: Build
         run: npx opennextjs-cloudflare build
 
-      - name: Upload canary at 0%
+      # The Worker has no public hostname (cms-preview.ariaxhan.com and workers.dev
+      # detached 2026-12-09), so there is no URL to canary-probe. Upload, promote,
+      # and verify through the Cloudflare API that the new version serves 100%.
+      - name: Upload and promote
         run: |
           set -euo pipefail
-          old=$(npx wrangler deployments list --name "$WORKER" --json | node -p "const d=JSON.parse(require('fs').readFileSync(0));d.at(-1).versions.sort((a,b)=>b.percentage-a.percentage)[0].version_id")
           new=$(OPEN_NEXT_DEPLOY=true npx wrangler versions upload --message "ci ${GITHUB_SHA::7}" | grep -oE 'Worker Version ID: [0-9a-f-]+' | awk '{print $4}')
-          echo "old=$old new=$new"
-          echo "OLD=$old" >> "$GITHUB_ENV"
+          echo "new=$new"
           echo "NEW=$new" >> "$GITHUB_ENV"
-          npx wrangler versions deploy "$old@100%" "$new@0%" --message "canary ${GITHUB_SHA::7}" -y
+          npx wrangler versions deploy "$new@100%" --message "promote ${GITHUB_SHA::7}" -y
 
-      - name: Probe canary
+      - name: Verify deployed
         run: |
           set -euo pipefail
-          sleep 10
-          for path in / /api/stats.json /about/; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' \
-              -H "Cloudflare-Workers-Version-Overrides: $WORKER=\"$NEW\"" \
-              "https://cms-preview.ariaxhan.com$path?canary=$GITHUB_RUN_ID")
-            echo "$path $code"
-            [ "$code" = 200 ] || { echo "canary failed on $path" >&2; exit 1; }
-          done
-
-      - name: Promote
-        run: npx wrangler versions deploy "$NEW@100%" --message "promote ${GITHUB_SHA::7}" -y
-
-      - name: Restore current version
-        if: failure() && env.OLD != ''
-        run: npx wrangler versions deploy "$OLD@100%" --message "canary rejected ${GITHUB_SHA::7}" -y
-
-      - name: Verify live
-        run: |
-          set -euo pipefail
-          want=$(node -p "require('./app/utils/motionData.json').generated")
-          for i in 1 2 3 4 5 6; do
-            got=$(curl -fsS "https://cms-preview.ariaxhan.com/api/stats.json?cb=$GITHUB_RUN_ID-$i" | node -p "JSON.parse(require('fs').readFileSync(0)).motion.generated" || true)
-            [ "$got" = "$want" ] && { echo "live generated=$got"; exit 0; }
-            sleep 10
-          done
-          echo "live generated=$got, expected $want" >&2
-          exit 1
+          got=$(npx wrangler deployments list --name "$WORKER" --json | node -p "const d=JSON.parse(require('fs').readFileSync(0));d.at(-1).versions.sort((a,b)=>b.percentage-a.percentage)[0].version_id")
+          [ "$got" = "$NEW" ] || { echo "active version $got, expected $NEW" >&2; exit 1; }
+          echo "active version $got at 100%"

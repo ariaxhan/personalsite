@@ -15,6 +15,7 @@ User-agent: *
 Allow: /
 
 # --- Search + AI agent/search bots: explicitly allowed. ---
+# Meta-ExternalAgent is allowed (Aria 2026-12-09: Meta/Muse gets access).
 User-agent: Googlebot
 Allow: /
 User-agent: Bingbot
@@ -50,8 +51,6 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 User-agent: Amazonbot
-Disallow: /
-User-agent: Meta-ExternalAgent
 Disallow: /
 
 Sitemap: https://ariaxhan.com/sitemap.xml
