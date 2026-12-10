@@ -47,7 +47,7 @@ npm run cms:seed-sql                # content seed from source
 npm run cf:preview                  # cms-preview.ariaxhan.com shape, locally
 npm run verify:publication          # publication flow end to end
 npm run verify:preview              # public output
-npm run cf:deploy                   # OpenNext build + wrangler deploy (routes: ariaxhan.com, cms-preview.ariaxhan.com)
+npm run cf:deploy                   # OpenNext build + wrangler deploy (retired rollback Worker; no public hostname since 2026-12-09)
 ```
 
 ## Done means

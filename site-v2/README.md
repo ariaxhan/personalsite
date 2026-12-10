@@ -27,4 +27,4 @@ npm run shot -- https://review-1211.ariaxhan-site-v2.pages.dev /tmp/nexus-1211/s
 
 After explicit approval, remove the hold in `scripts/refresh-proof.sh`, then build and deploy with `npx wrangler pages deploy dist --project-name ariaxhan-site-v2 --branch main`. Never run that production command for a preview task.
 
-The previous Next.js site remains at https://cms-preview.ariaxhan.com as the rollback target.
+The previous Next.js site remains deployed as the Worker `personalsite-cms-preview` (rollback target) with no public hostname: cms-preview.ariaxhan.com and workers.dev were detached on 2026-12-09 so no stale copy is public. To roll back, re-add a custom domain to that Worker.
