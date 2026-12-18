@@ -33,8 +33,9 @@ if [ "$total" -le 0 ] || { [ -n "$previous_total" ] && [ "$total" -lt $((previou
   exit 1
 fi
 
-ln -s "$SITE_DIR/node_modules" "$WORK_DIR/site-v2/node_modules"
 cd "$WORK_DIR/site-v2"
+# The clean export owns its dependencies; checkout caches may be pruned at any time.
+npm ci --omit=dev --no-audit --no-fund >/dev/null
 npm run build >/dev/null
 export CLOUDFLARE_ACCOUNT_ID=efe6d9809df58b0c911aa80e484564af
 CLOUDFLARE_API_TOKEN="$(security find-generic-password -s cloudflare-api-token -w)"
